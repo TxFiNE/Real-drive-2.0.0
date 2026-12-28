@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#07111d" />
+  <title>REAL-DRIVE 2.0</title>
+  <link rel="stylesheet" href="./src/ui/style.css" />
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.171.0/build/three.module.js"}}
+  </script>
+</head>
+<body>
+  <div id="loading"><div class="loader-mark">RD<span>2</span></div><div class="loader-line"><i></i></div><p>INITIALIZING DRIVING SYSTEM</p></div>
+  <div id="game"></div>
+  <header class="topbar"><div class="brand">REAL<span>DRIVE</span><small> // 2.0</small></div><div class="top-actions"><span class="status-dot"></span><span id="mode-label">FREE ROAM</span><button id="settings-open" aria-label="Settings">⚙</button></div></header>
+  <section class="hud" id="hud">
+    <div class="speed-panel"><div class="speed-value"><span id="speed">000</span><small>KM/H</small></div><div class="speed-caption">GROUND SPEED</div></div>
+    <div class="gear-panel"><span id="gear">1</span><small>GEAR</small><div class="rpm-track"><i id="rpm-bar"></i></div><small id="rpm">IDLE · 900 RPM</small></div>
+    <div class="drive-state"><span class="state-dot"></span><span id="drive-label">ENGINE ON</span></div>
+  </section>
+  <div class="help-strip" id="help">WASD / ARROWS · DRIVE & STEER <b>SPACE</b> HANDBRAKE <b>C</b> CAMERA <b>R</b> RESET</div>
+  <section class="settings" id="settings">
+    <div class="settings-card"><div class="settings-head"><div><small>REAL-DRIVE SYSTEMS</small><h2>DRIVING SETTINGS</h2></div><button id="settings-close">✕</button></div>
+      <label>GRAPHICS PRESET<select id="quality"><option value="low">LOW · PERFORMANCE</option><option value="medium" selected>MEDIUM · BALANCED</option><option value="high">HIGH · VISUAL</option></select></label>
+      <label>SHADOW QUALITY<select id="shadows"><option value="off">OFF</option><option value="low" selected>LOW</option><option value="high">HIGH</option></select></label>
+      <label>WEATHER<select id="weather"><option value="clear">CLEAR</option><option value="mist">MIST</option><option value="rain">RAIN / WET ROAD</option></select></label>
+      <label>CAMERA<select id="camera"><option value="chase">CHASE</option><option value="close">CLOSE CHASE</option><option value="hood">HOOD</option><option value="cockpit">COCKPIT</option><option value="free">FREE FOLLOW</option></select></label>
+      <div class="settings-foot"><span>SETTINGS SAVED LOCALLY</span><button id="resume">RESUME DRIVE</button></div>
+    </div>
+  </section>
+  <div class="mobile-controls" id="mobile-controls"><div class="steer"><button data-control="left">◀</button><button data-control="right">▶</button></div><div class="pedals"><button data-control="brake">BRAKE</button><button data-control="gas">GAS</button></div></div>
+  <div class="toast" id="toast"></div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
