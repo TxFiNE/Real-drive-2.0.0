@@ -1,0 +1,8 @@
+{
+  "name": "real-drive-2",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "REAL-DRIVE 2.0 browser driving simulator",
+  "scripts": {"start": "python -m http.server 8000"}
+}
